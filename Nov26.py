@@ -1,13 +1,13 @@
 import csv
 from database import connection
 
-OUTPUT_FILE = "Oct_2026.csv"
+OUTPUT_FILE = "Nov_2026.csv"
 
 QUERY = """
 WITH minutes AS (
     SELECT generate_series(
-        TIMESTAMP '2026-10-01 00:00:00',
-        TIMESTAMP '2026-10-31 23:59:00',
+        TIMESTAMP '2026-11-01 00:00:00',
+        TIMESTAMP '2026-11-30 23:59:00',
         INTERVAL '1 minute'
     ) AS local_minute
 ),
@@ -20,13 +20,13 @@ readings AS (
         ) AS local_minute,
 
         CASE
-            /* Sensor 16032 was at AMA KENG before 23 Oct 2026 */
+            /* Sensor 16032 was at AMA KENG before 23 Nov 2026 */
             WHEN location_id = '16032'
              AND (reading_datetime AT TIME ZONE 'Asia/Singapore')
                     < TIMESTAMP '2026-10-23 00:00:00'
                 THEN 'AMA KENG SITE'
 
-            /* From 23 Oct 2026, sensor 16032 moved to Tengah */
+            /* From 23 Nov 2026, sensor 16032 moved to Tengah */
             WHEN location_id = '16032'
              AND (reading_datetime AT TIME ZONE 'Asia/Singapore')
                     >= TIMESTAMP '2026-10-23 00:00:00'
@@ -44,11 +44,11 @@ readings AS (
     FROM public.meter_readings
 
     WHERE reading_datetime >=
-        TIMESTAMP '2026-10-01 00:00:00'
+        TIMESTAMP '2026-11-01 00:00:00'
         AT TIME ZONE 'Asia/Singapore'
 
       AND reading_datetime <
-        TIMESTAMP '2026-11-01 00:00:00'
+        TIMESTAMP '2026-12-01 00:00:00'
         AT TIME ZONE 'Asia/Singapore'
 ),
 
@@ -164,7 +164,7 @@ ORDER BY m.local_minute;
 """
 
 
-def export_october():
+def export_november():
     with connection() as conn:
         with conn.cursor() as cur:
             cur.execute(QUERY)
@@ -189,14 +189,14 @@ def export_october():
     print(f"Export completed: {OUTPUT_FILE}")
     print(f"Rows exported: {row_count}")
 
-    if row_count != 44640:
-        raise RuntimeError(f"Expected 44640 rows but got {row_count}")
+    if row_count != 43200:
+        raise RuntimeError(f"Expected 43200 rows but got {row_count}")
 
-    print("SUCCESS: Full October 2026 dataset exported.")
+    print("SUCCESS: Full November 2026 dataset exported.")
 
 
 def main():
-    export_october()
+    export_november()
 
 
 if __name__ == "__main__":
