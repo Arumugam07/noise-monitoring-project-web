@@ -20,13 +20,13 @@ readings AS (
         ) AS local_minute,
 
         CASE
-            /* Sensor 16032 was at AMA KENG before 23 Nov 2026 */
+            /* Sensor 16032 was at AMA KENG before 23 Oct 2026 */
             WHEN location_id = '16032'
              AND (reading_datetime AT TIME ZONE 'Asia/Singapore')
                     < TIMESTAMP '2026-10-23 00:00:00'
                 THEN 'AMA KENG SITE'
 
-            /* From 23 Nov 2026, sensor 16032 moved to Tengah */
+            /* From 23 Oct 2026, sensor 16032 moved to Tengah */
             WHEN location_id = '16032'
              AND (reading_datetime AT TIME ZONE 'Asia/Singapore')
                     >= TIMESTAMP '2026-10-23 00:00:00'
