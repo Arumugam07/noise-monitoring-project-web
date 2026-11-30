@@ -45,10 +45,12 @@ jobs:
           lines=$(wc -l < Nov_2026.csv)
           echo "Total CSV lines: $lines"
 
-          if [ "$lines" -ne 44641 ]; then
-            echo "ERROR: Expected 44,641 total lines."
+          if [ "$lines" -ne 43201 ]; then
+            echo "ERROR: Expected 43,201 total lines."
             exit 1
           fi
+
+          echo "SUCCESS: November CSV row count verified."
 
       - name: Upload November CSV
         uses: actions/upload-artifact@v4
