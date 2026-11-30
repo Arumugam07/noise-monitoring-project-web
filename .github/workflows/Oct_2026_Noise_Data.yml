@@ -1,4 +1,4 @@
-name: Aiven - Export October 2026
+name: Aiven - Export November 2026
 
 on:
   workflow_dispatch:
@@ -29,20 +29,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install psycopg2-binary python-dotenv
 
-      - name: Export October 2026
-        run: python Oct26.py
+      - name: Export November 2026
+        run: python Nov26.py
 
       - name: Verify export file
         shell: bash
         run: |
           set -euo pipefail
 
-          if [ ! -f "Oct_2026.csv" ]; then
-            echo "ERROR: Oct_2026.csv was not created."
+          if [ ! -f "Nov_2026.csv" ]; then
+            echo "ERROR: Nov_2026.csv was not created."
             exit 1
           fi
 
-          lines=$(wc -l < Oct_2026.csv)
+          lines=$(wc -l < Nov_2026.csv)
           echo "Total CSV lines: $lines"
 
           if [ "$lines" -ne 44641 ]; then
@@ -50,10 +50,10 @@ jobs:
             exit 1
           fi
 
-      - name: Upload October CSV
+      - name: Upload November CSV
         uses: actions/upload-artifact@v4
         with:
-          name: Oct_2026_Noise_Data
-          path: Oct_2026.csv
+          name: Nov_2026_Noise_Data
+          path: Nov_2026.csv
           if-no-files-found: error
           retention-days: 30
